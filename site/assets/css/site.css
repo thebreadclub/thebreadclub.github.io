@@ -539,3 +539,6 @@ h1, h2, h3 { margin: 0; font-weight: 400; text-wrap: balance; }
 .check { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; margin-top: 6px; cursor: pointer; font-weight: 500; }
 .check input { width: 20px; height: 20px; min-height: 0; accent-color: var(--brown); margin: 0; }
 .field input:disabled { opacity: 0.5; }
+
+/* Rounded photo corners */
+.strip img, .about__photo img, .ws-photo img, .ws-teaser__photo img { border-radius: 14px; }
