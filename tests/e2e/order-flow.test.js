@@ -446,13 +446,36 @@ test('info page: how it works, delivery, about, questions and contact, linked fr
   const p = await page();
   await p.goto(base + '/');
   assert.equal(await p.locator('#how, #faq, #about').count(), 0, 'home stays short');
-  await p.click('.nav__link');
+  await p.click('.nav__link[href="info.html"]');
   await p.waitForURL(/info\.html$/);
   for (const id of ['#how', '#delivery', '#about', '#faq', '#contact']) assert.equal(await p.locator(id).count(), 1, id);
   assert.match(await text(p, '#delivery'), /Sunday 4pm for Tuesday\. Wednesday 4pm for Friday\./);
   assert.equal(await p.evaluate(() => document.documentElement.scrollWidth), 390);
   await p.click('.nav__lang');
   assert.equal(await text(p, 'h1'), 'מידע');
+  assert.deepEqual(p.errors, []);
+  await p.context().close();
+});
+
+test('workshops page: linked from home, form builds the WhatsApp message', async () => {
+  const p = await page();
+  await p.goto(base + '/');
+  assert.ok(await p.locator('a[href="workshops.html"]').count() >= 2, 'top bar link and home teaser');
+  await p.goto(base + '/workshops.html');
+  assert.equal(await p.evaluate(() => document.documentElement.scrollWidth), 390);
+  await p.click('#ws-send');
+  assert.equal(await text(p, '#wstype-error'), 'Choose a workshop.');
+  assert.equal(await text(p, '#people-error'), 'Write how many people, from 1 to 60.');
+  await p.check('input[name="wstype"][value="basics"]', { force: true });
+  await p.fill('#ws-people', '4');
+  await p.check('input[name="where"][value="ours"]', { force: true });
+  assert.equal(await p.isHidden('#ws-city-field'), true);
+  await p.fill('#ws-name', 'Test Person');
+  await p.route('https://wa.me/**', (r) => r.fulfill({ status: 200, body: 'ok' }));
+  await Promise.all([p.waitForURL(/^https:\/\/wa\.me\//), p.click('#ws-send')]);
+  assert.equal(decodeURIComponent(p.url()), 'https://wa.me/972549112175?text=' +
+    "Hi! I'd like to book a workshop with The Bread Club.\nWorkshop: Sourdough basics\nPeople: 4\n" +
+    'Preferred date: flexible\nWhere: at your place\nName: Test Person');
   assert.deepEqual(p.errors, []);
   await p.context().close();
 });

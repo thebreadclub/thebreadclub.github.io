@@ -41,7 +41,11 @@
   <header class="nav nav--over">
     <div class="wrap nav__inner">
       <a class="nav__brand" href="./" data-i18n-attr="aria-label:nav.home" aria-label="The Bread Club, home" lang="en">The Bread Club</a>
-      <a class="nav__link" href="info.html" data-i18n="nav.info">info</a>
+      <nav class="nav__menu" data-i18n-attr="aria-label:nav.pages" aria-label="Pages">
+        <a class="nav__link" href="./#menu" data-i18n="nav.menu">menu</a>
+        <a class="nav__link" href="info.html" data-i18n="nav.info">info</a>
+        <a class="nav__link" href="workshops.html" data-i18n="nav.workshops">workshops</a>
+      </nav>
       <button class="nav__lang" type="button" data-lang-toggle data-i18n="nav.lang" data-i18n-attr="aria-label:nav.langLabel" lang="he" aria-label="קראו את האתר בעברית">עברית</button>
       <a class="nav__cta" href="order.html" data-i18n="nav.order">Order</a>
     </div>
@@ -105,16 +109,34 @@
         <h2 class="label" id="gallery-title" data-i18n="gallery.label">From the oven</h2>
       </div>
       <div class="strip" tabindex="0" role="region" aria-labelledby="gallery-title">
-        <figure><img src="assets/img/bread-01-700.webp" alt="A round sourdough loaf with an open centre score and leaf cuts down both sides, on baking paper" width="700" height="933" loading="lazy"></figure>
-        <figure><img src="assets/img/bread-02-700.webp" alt="A flour-dusted sourdough loaf with one deep, curved ear across the top" width="700" height="933" loading="lazy"></figure>
-        <figure><img src="assets/img/bread-04-700.webp" alt="A golden sourdough loaf from above, with a long centre score and wheat-leaf cuts on both sides, dusted with flour" width="700" height="933" loading="lazy"></figure>
-        <figure><img src="assets/img/bread-03-700.webp" alt="Close-up of a flour-dusted crust with leaf cuts and a dark, crisp edge" width="700" height="933" loading="lazy"></figure>
-        <figure><img src="assets/img/bread-08-700.webp" alt="A golden sourdough loaf with one long score, in a white pot lined with paper" width="700" height="933" loading="lazy"></figure>
-        <figure><img src="assets/img/bread-07-700.webp" alt="Close-up of a glossy golden crust split by a single deep score" width="700" height="933" loading="lazy"></figure>
+        <figure><img src="assets/img/oven-01-700.webp" alt="A golden sourdough loaf with leaf cuts, nestled in baking paper" width="700" height="933" loading="lazy"></figure>
+        <figure><img src="assets/img/oven-02-700.webp" alt="A sourdough loaf with long curved scores and an open ear, in a white pot" width="700" height="933" loading="lazy"></figure>
+        <figure><img src="assets/img/oven-03-700.webp" alt="A round loaf from above with a long open centre score and leaf cuts on both sides" width="700" height="933" loading="lazy"></figure>
+        <figure><img src="assets/img/oven-04-700.webp" alt="Two scored sourdough loaves cooling on a wire rack" width="700" height="933" loading="lazy"></figure>
+        <figure><img src="assets/img/oven-05-700.webp" alt="A blistered golden loaf with deep diagonal scores, in a pot lined with paper" width="700" height="933" loading="lazy"></figure>
+        <figure><img src="assets/img/oven-06-700.webp" alt="A crackly loaf with dark, curled edges, in a red cast-iron pot on the oven rack" width="700" height="933" loading="lazy"></figure>
+        <figure><img src="assets/img/oven-07-700.webp" alt="A loaf scored with a wheat-stalk pattern and a dusting of flour" width="700" height="933" loading="lazy"></figure>
+        <figure><img src="assets/img/oven-08-700.webp" alt="An olive sourdough loaf with green olives showing through the crust" width="700" height="933" loading="lazy"></figure>
+        <figure><img src="assets/img/oven-09-700.webp" alt="A deep golden loaf with one long, dark open score" width="700" height="933" loading="lazy"></figure>
       </div>
       <p class="wrap strip__hint" aria-hidden="true" data-i18n="gallery.swipe">swipe for more</p>
     </section>
 
+
+    <section class="section ws-teaser" id="workshops-teaser" aria-labelledby="ws-teaser-title">
+      <div class="wrap ws-teaser__inner">
+        <div class="ws-teaser__photo reveal">
+          <img src="assets/img/oven-04-1200.webp" srcset="assets/img/oven-04-700.webp 700w, assets/img/oven-04-1200.webp 1200w" sizes="(min-width: 760px) 460px, 100vw"
+            alt="Two scored sourdough loaves cooling on a wire rack" width="1200" height="1600" loading="lazy">
+        </div>
+        <div class="ws-teaser__text reveal">
+          <p class="label" data-i18n="ws.eyebrow">Workshops</p>
+          <h2 class="display" id="ws-teaser-title" data-i18n="ws.title">Bake with the club</h2>
+          <p data-i18n="ws.teaser">Sourdough workshops for birthdays, nights out, brunches, bar and bat mitzvahs, or just for fun. At our place or yours.</p>
+          <a class="btn btn--outline" href="workshops.html" data-i18n="ws.teaserCta">See workshops</a>
+        </div>
+      </div>
+    </section>
   </main>
 
   <footer class="footer">
