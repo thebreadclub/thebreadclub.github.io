@@ -521,3 +521,6 @@ h1, h2, h3 { margin: 0; font-weight: 400; text-wrap: balance; }
 .ws-teaser__text .label { margin-bottom: var(--space-2); }
 .ws-teaser__text h2 { margin-bottom: var(--space-3); }
 .ws-teaser__text .btn { margin-top: var(--space-2); }
+
+/* Rounded photo corners */
+.strip img, .about__photo img, .ws-photo img, .ws-teaser__photo img { border-radius: 14px; }
