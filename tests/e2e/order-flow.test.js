@@ -457,3 +457,25 @@ test('info page: how it works, delivery, about, questions and contact, linked fr
   await p.context().close();
 });
 
+
+test('workshops page: three levels, form builds the WhatsApp message', async () => {
+  const p = await page();
+  await p.goto(base + '/');
+  assert.ok(await p.locator('a[href="workshops.html"]').count() >= 2, 'top bar link and home teaser');
+  await p.goto(base + '/workshops.html');
+  assert.equal(await p.locator('.ws-tier').count(), 3);
+  assert.equal(await p.evaluate(() => document.documentElement.scrollWidth), 390);
+  await p.click('#ws-send');
+  assert.equal(await text(p, '#wstype-error'), 'Choose a workshop.');
+  await p.check('input[name="wstype"][value="classic"]', { force: true });
+  await p.fill('#ws-people', '4');
+  await p.check('input[name="where"][value="ours"]', { force: true });
+  await p.fill('#ws-name', 'Test Person');
+  await p.route('https://wa.me/**', (r) => r.fulfill({ status: 200, body: 'ok' }));
+  await Promise.all([p.waitForURL(/^https:\/\/wa\.me\//), p.click('#ws-send')]);
+  assert.equal(decodeURIComponent(p.url()), 'https://wa.me/972549112175?text=' +
+    "Hi! I'd like to book a workshop with The Bread Club.\nWorkshop: The Classic\nPeople: 4\n" +
+    'Preferred date: flexible\nWhere: at your place\nName: Test Person');
+  assert.deepEqual(p.errors, []);
+  await p.context().close();
+});

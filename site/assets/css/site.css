@@ -521,3 +521,13 @@ h1, h2, h3 { margin: 0; font-weight: 400; text-wrap: balance; }
 .ws-teaser__text .label { margin-bottom: var(--space-2); }
 .ws-teaser__text h2 { margin-bottom: var(--space-3); }
 .ws-teaser__text .btn { margin-top: var(--space-2); }
+
+.ws-tiers { display: grid; gap: var(--space-3); }
+@media (min-width: 900px) { .ws-tiers { grid-template-columns: repeat(3, 1fr); align-items: stretch; } }
+.ws-tier { border: var(--line); padding: var(--space-4) var(--space-3); min-width: 0; display: flex; flex-direction: column; }
+.ws-tier .label { margin-bottom: var(--space-2); }
+.ws-tier__title { font-family: var(--font-display); font-variation-settings: "opsz" 96; font-size: 34px; line-height: 1.1; }
+.ws-tier__time { font-style: italic; margin: 4px 0 var(--space-2); }
+.ws-tier__list { list-style: none; margin: var(--space-1) 0 0; padding: var(--space-2) 0 0; border-top: var(--line); display: grid; gap: 6px; }
+.ws-tier__list li::before { content: "—"; margin-inline-end: 0.6em; color: var(--blue-gray); }
+.ws-tier--best { border: 1px solid var(--brown); outline: 1px solid var(--brown); outline-offset: 4px; }
