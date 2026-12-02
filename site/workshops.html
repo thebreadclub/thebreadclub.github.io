@@ -49,49 +49,18 @@
     </div>
 
     <section class="section" id="workshops" aria-labelledby="ws-types-title">
-      <div class="wrap">
-        <div class="section__head reveal">
-          <h2 class="display" id="ws-types-title" data-i18n="ws.typesTitle">Choose your workshop</h2>
-          <p class="ws-form__intro" data-i18n="ws.typesIntro">Three levels, from a first taste to the full club experience. Every level can be a private workshop for your group.</p>
-        </div>
-        <div class="ws-tiers">
-          <article class="ws-tier reveal">
-            <p class="label" data-i18n="ws.t1.label">Level one</p>
-            <h3 class="ws-tier__title" data-i18n="ws.t1.title">The Taste</h3>
-            <p class="ws-tier__time" data-i18n="ws.t1.time">about 1 hour</p>
-            <p data-i18n="ws.t1.text">A relaxed first go. Watch how sourdough comes together, then shape and score your own loaf from dough we've prepared.</p>
-            <ul class="ws-tier__list">
-              <li data-i18n="ws.t1.i1">Shape and score your own loaf</li>
-              <li data-i18n="ws.t1.i2">Take home your loaf</li>
-              <li data-i18n="ws.t1.i3">Recipe card</li>
-            </ul>
-          </article>
-          <article class="ws-tier reveal">
-            <p class="label" data-i18n="ws.t2.label">Level two</p>
-            <h3 class="ws-tier__title" data-i18n="ws.t2.title">The Classic</h3>
-            <p class="ws-tier__time" data-i18n="ws.t2.time">about 1½ hours</p>
-            <p data-i18n="ws.t2.text">The real thing, hands on. Mix your own dough, shape it, score it, and pick a flavor from our menu.</p>
-            <ul class="ws-tier__list">
-              <li data-i18n="ws.t2.i0">Everything in The Taste</li>
-              <li data-i18n="ws.t2.i1">Mix your own dough</li>
-              <li data-i18n="ws.t2.i2">Choose a flavor for your loaf</li>
-              <li data-i18n="ws.t2.i3">Your own sourdough starter</li>
-            </ul>
-          </article>
-          <article class="ws-tier ws-tier--best reveal">
-            <p class="label" data-i18n="ws.t3.label">Level three · the best</p>
-            <h3 class="ws-tier__title" data-i18n="ws.t3.title">The Full Club</h3>
-            <p class="ws-tier__time" data-i18n="ws.t3.time">about 2 hours</p>
-            <p data-i18n="ws.t3.text">Everything we know. Our signature leaf and wheat scoring, two flavors, and a Bread Club gift to take home.</p>
-            <ul class="ws-tier__list">
-              <li data-i18n="ws.t3.i0">Everything in The Classic</li>
-              <li data-i18n="ws.t3.i1">Learn our leaf and wheat scoring</li>
-              <li data-i18n="ws.t3.i2">Bake two flavors</li>
-              <li data-i18n="ws.t3.i3">Starter in a Bread Club jar</li>
-              <li data-i18n="ws.t3.i4">Your loaf wrapped in our bag and ribbon</li>
-            </ul>
-          </article>
-        </div>
+      <div class="wrap wrap--text">
+        <article class="ws-one reveal">
+          <p class="label" data-i18n="ws.one.label">The workshop</p>
+          <h2 class="display" id="ws-types-title" data-i18n="ws.one.title">Sourdough, start to finish</h2>
+          <p data-i18n="ws.one.text">Learn how we make our sourdough: feeding the starter, mixing, shaping and scoring. We plan each workshop around your group, from a relaxed first try to a hands-on deep dive.</p>
+          <ul class="ws-tier__list">
+            <li data-i18n="ws.one.i1">Shape and score your own loaf</li>
+            <li data-i18n="ws.one.i2">Take home your loaf</li>
+            <li data-i18n="ws.one.i3">Your own sourdough starter</li>
+            <li data-i18n="ws.one.i4">Recipe card</li>
+          </ul>
+        </article>
       </div>
     </section>
 
@@ -106,7 +75,7 @@
       <div class="wrap wrap--text reveal">
         <div class="section__head"><h2 class="display" id="ws-inc-title" data-i18n="ws.incTitle">The details</h2></div>
         <dl class="info">
-          <div class="info__row"><dt class="label" data-i18n="ws.inc.time">How long</dt><dd data-i18n="ws.inc.timeText">1 to 2 hours, depending on the level.</dd></div>
+          <div class="info__row"><dt class="label" data-i18n="ws.inc.time">How long</dt><dd data-i18n="ws.inc.timeText">1 to 2 hours.</dd></div>
           <div class="info__row"><dt class="label" data-i18n="ws.inc.where">Where</dt><dd data-i18n="ws.inc.whereText">At our place in Ra'anana, or we come to you. We'll send the address on WhatsApp.</dd></div>
           <div class="info__row"><dt class="label" data-i18n="ws.inc.price">Price</dt><dd data-i18n="ws.inc.priceText">Every workshop is a little different, so message us for a quote.</dd></div>
         </dl>
@@ -121,11 +90,11 @@
         </div>
         <form id="ws-form" class="order-form ws-form" novalidate>
           <fieldset class="fieldset" aria-describedby="wstype-error">
-            <legend class="label" data-i18n="ws.f.type">Workshop</legend>
+            <legend class="label" data-i18n="ws.f.level">What are you looking for?</legend>
             <div class="choices">
-              <label class="choice"><input type="radio" name="wstype" value="taste"><span class="choice__box"><span class="choice__title" data-i18n="ws.t1.title">The Taste</span><span class="hint" data-i18n="ws.t1.time">about 1 hour</span></span></label>
-              <label class="choice"><input type="radio" name="wstype" value="classic"><span class="choice__box"><span class="choice__title" data-i18n="ws.t2.title">The Classic</span><span class="hint" data-i18n="ws.t2.time">about 1½ hours</span></span></label>
-              <label class="choice"><input type="radio" name="wstype" value="full"><span class="choice__box"><span class="choice__title" data-i18n="ws.t3.title">The Full Club</span><span class="hint" data-i18n="ws.t3.time">about 2 hours</span></span></label>
+              <label class="choice"><input type="radio" name="wstype" value="basic"><span class="choice__box"><span class="choice__title" data-i18n="ws.lv.basic">A relaxed first try</span><span class="hint" data-i18n="ws.lv.basicHint">Beginner friendly, fun and easy</span></span></label>
+              <label class="choice"><input type="radio" name="wstype" value="advanced"><span class="choice__box"><span class="choice__title" data-i18n="ws.lv.advanced">A hands-on deep dive</span><span class="hint" data-i18n="ws.lv.advancedHint">Mix your own dough and learn our scoring</span></span></label>
+              <label class="choice"><input type="radio" name="wstype" value="unsure"><span class="choice__box"><span class="choice__title" data-i18n="ws.lv.unsure">Not sure yet</span><span class="hint" data-i18n="ws.lv.unsureHint">We'll help you choose</span></span></label>
             </div>
             <span class="error" id="wstype-error" role="alert"></span>
           </fieldset>
@@ -137,8 +106,9 @@
               <select id="ws-occasion" name="occasion"></select>
             </div>
             <div class="field">
-              <label for="ws-people" data-i18n="ws.f.people">How many people?</label>
+              <label for="ws-people" data-i18n="ws.f.people">About how many people?</label>
               <input id="ws-people" name="people" type="number" inputmode="numeric" min="1" max="60" aria-describedby="people-error">
+              <label class="check"><input type="checkbox" id="ws-people-unsure"> <span data-i18n="ws.f.peopleUnsure">Not sure yet</span></label>
               <span class="error" id="people-error" role="alert"></span>
             </div>
             <div class="field">

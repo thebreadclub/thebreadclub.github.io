@@ -48,10 +48,11 @@
   }
 
   function collect() {
-    var people = Number($('ws-people').value);
+    var unsure = $('ws-people-unsure').checked;
+    var people = unsure ? null : Number($('ws-people').value);
     var errors = {};
     if (!radio('wstype')) errors.wstype = 'ws.err.type';
-    if (!(people >= 1 && people <= 60 && people % 1 === 0)) errors.people = 'ws.err.people';
+    if (!unsure && !(people >= 1 && people <= 60 && people % 1 === 0)) errors.people = 'ws.err.people';
     if (!radio('where')) errors.where = 'ws.err.where';
     if ($('ws-name').value.trim().length < 2) errors.name = 'err.name';
     return { errors: errors, people: people };
@@ -60,10 +61,10 @@
   /** The WhatsApp message, in the language the customer is reading the site in. */
   function message(people) {
     var lines = [t('ws.msg.hello')];
-    lines.push(t('ws.msg.type') + ': ' + t({ taste: 'ws.t1.title', classic: 'ws.t2.title', full: 'ws.t3.title' }[radio('wstype')]));
+    lines.push(t('ws.msg.level') + ': ' + t('ws.lv.' + radio('wstype')));
     var occ = $('ws-occasion').value;
     if (occ) lines.push(t('ws.msg.occasion') + ': ' + t('ws.occ.' + occ));
-    lines.push(t('ws.msg.people') + ': ' + people);
+    lines.push(t('ws.msg.people') + ': ' + (people === null ? t('ws.msg.notSure') : t('ws.msg.about', { n: people })));
     var date = $('ws-date').value;
     lines.push(t('ws.msg.date') + ': ' + (date ? BreadClubI18n.formatDay(date) : t('ws.msg.flexible')));
     var city = $('ws-city').value.trim();
@@ -85,6 +86,8 @@
 
     form.addEventListener('change', function () {
       $('ws-city-field').hidden = radio('where') !== 'theirs';
+      $('ws-people').disabled = $('ws-people-unsure').checked;
+      if ($('ws-people-unsure').checked) $('ws-people').value = '';
     });
     form.addEventListener('input', function () {
       if (document.querySelector('.ws-form [aria-invalid="true"], .ws-form .error:not(:empty)')) showErrors(collect().errors);

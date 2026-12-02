@@ -531,3 +531,11 @@ h1, h2, h3 { margin: 0; font-weight: 400; text-wrap: balance; }
 .ws-tier__list { list-style: none; margin: var(--space-1) 0 0; padding: var(--space-2) 0 0; border-top: var(--line); display: grid; gap: 6px; }
 .ws-tier__list li::before { content: "—"; margin-inline-end: 0.6em; color: var(--blue-gray); }
 .ws-tier--best { border: 1px solid var(--brown); outline: 1px solid var(--brown); outline-offset: 4px; }
+
+.ws-one { border: var(--line); padding: var(--space-4) var(--space-3); }
+@media (min-width: 760px) { .ws-one { padding: var(--space-5); } }
+.ws-one .label { margin-bottom: var(--space-2); }
+.ws-one h2 { margin-bottom: var(--space-3); }
+.check { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; margin-top: 6px; cursor: pointer; font-weight: 500; }
+.check input { width: 20px; height: 20px; min-height: 0; accent-color: var(--brown); margin: 0; }
+.field input:disabled { opacity: 0.5; }
