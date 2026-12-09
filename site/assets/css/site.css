@@ -614,3 +614,7 @@ textarea.wk-input { resize: vertical; min-height: 110px; }
   .wk-hero__art img { animation: wk-float 6s ease-in-out infinite; }
 }
 @keyframes wk-float { 0%, 100% { transform: translateY(0) rotate(-2deg); } 50% { transform: translateY(-10px) rotate(2deg); } }
+
+.wk-teaser__inner { text-align: center; padding-bottom: var(--space-2); }
+.wk-teaser .label { margin-bottom: var(--space-2); }
+.wk-teaser__text { margin: var(--space-2) auto var(--space-4); max-width: 30em; }
