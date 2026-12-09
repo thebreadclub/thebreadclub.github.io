@@ -1,5 +1,5 @@
 /* The Bread Club: home and info pages. Renders the menu from logic.js (prices live in one place)
-   and runs the scroll motion: sideways menu, hero drift, reveals. */
+   and runs the scroll motion: sideways menu and reveals. */
 (function () {
   'use strict';
   var t = BreadClubI18n.t;
@@ -133,13 +133,6 @@
     var nav = document.querySelector('.nav');
     if (nav) nav.classList.toggle('is-scrolled', y > 24);
     if (reduceMotion) return;
-
-    // Hero: the photo zooms in a little and the words drift up as you scroll away.
-    var hero = document.querySelector('.hero');
-    if (hero) {
-      var p = Math.min(1, Math.max(0, y / hero.offsetHeight));
-      hero.style.setProperty('--hero-p', p.toFixed(3));
-    }
 
     updateSideways();
   }
