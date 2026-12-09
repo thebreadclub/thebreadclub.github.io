@@ -15,7 +15,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;600&family=Frank+Ruhl+Libre:wght@400;500&display=swap">
-  <link rel="stylesheet" href="assets/css/site.css?v=202612020652">
+  <link rel="stylesheet" href="assets/css/site.css?v=202612092332">
   <script>document.documentElement.classList.add('js');</script>
 </head>
 <body data-title="meta.orderTitle">
@@ -24,8 +24,14 @@
   <header class="nav">
     <div class="wrap nav__inner">
       <a class="nav__brand" href="./" data-i18n-attr="aria-label:nav.home" aria-label="The Bread Club, home" lang="en">The Bread Club</a>
-      <button class="nav__lang" type="button" data-lang-toggle data-i18n="nav.lang" data-i18n-attr="aria-label:nav.langLabel" lang="he" aria-label="קראו את האתר בעברית">עברית</button>
-      <a class="nav__order" href="./#menu" data-i18n="nav.back">Back to the menu</a>
+      <nav class="nav__menu" id="site-menu" data-i18n-attr="aria-label:nav.pages" aria-label="Pages">
+        <a class="nav__link" href="./#menu" data-i18n="nav.menu">menu</a>
+        <a class="nav__link" href="info.html" data-i18n="nav.info">info</a>
+        <a class="nav__link" href="workshops.html" data-i18n="nav.workshops">workshops</a>
+        <button class="nav__lang nav__lang--menu" type="button" data-lang-toggle data-i18n="nav.lang" lang="he">עברית</button>
+      </nav>
+      <button class="nav__lang nav__lang--bar" type="button" data-lang-toggle data-i18n="nav.lang" data-i18n-attr="aria-label:nav.langLabel" lang="he" aria-label="קראו את האתר בעברית">עברית</button>
+      <button class="nav__burger" type="button" aria-expanded="false" aria-controls="site-menu" data-i18n-attr="aria-label:nav.open" aria-label="Open menu"><span></span><span></span></button>
     </div>
   </header>
 
@@ -183,10 +189,10 @@
     </div>
   </footer>
 
-  <script src="assets/js/logic.js?v=202612020652"></script>
-  <script src="assets/js/config.js?v=202612020652"></script>
-  <script src="assets/js/i18n.js?v=202612020652"></script>
-  <script src="assets/js/site.js?v=202612020652"></script>
-  <script src="assets/js/order.js?v=202612020652"></script>
+  <script src="assets/js/logic.js?v=202612092332"></script>
+  <script src="assets/js/config.js?v=202612092332"></script>
+  <script src="assets/js/i18n.js?v=202612092332"></script>
+  <script src="assets/js/site.js?v=202612092332"></script>
+  <script src="assets/js/order.js?v=202612092332"></script>
 </body>
 </html>

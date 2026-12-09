@@ -152,8 +152,25 @@
     onScroll();
   }
 
+  /* Phone menu: the ☰ button opens a full-screen menu; Esc, a link or the button closes it. */
+  function setupMenu() {
+    var nav = document.querySelector('.nav');
+    var btn = document.querySelector('.nav__burger');
+    if (!nav || !btn) return;
+    function set(open) {
+      nav.classList.toggle('is-open', open);
+      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      btn.setAttribute('aria-label', t(open ? 'nav.close' : 'nav.open'));
+      document.documentElement.style.overflow = open ? 'hidden' : '';
+    }
+    btn.addEventListener('click', function () { set(!nav.classList.contains('is-open')); });
+    document.querySelectorAll('.nav__menu a').forEach(function (a) { a.addEventListener('click', function () { set(false); }); });
+    document.addEventListener('bc:lang', function () { set(false); }); // show the page in the new language
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && nav.classList.contains('is-open')) { set(false); btn.focus(); } });
+  }
+
   function render() { renderMenu(); renderContacts(); }
 
-  document.addEventListener('DOMContentLoaded', function () { render(); reveal(); setupSideways(); scrollMotion(); });
+  document.addEventListener('DOMContentLoaded', function () { render(); reveal(); setupSideways(); scrollMotion(); setupMenu(); });
   document.addEventListener('bc:lang', function () { render(); measureSideways(); });
 })();

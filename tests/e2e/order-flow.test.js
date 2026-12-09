@@ -56,6 +56,15 @@ async function fillCustomer(p, over = {}) {
   await p.fill('#phone', v.phone);
   await p.check(`input[name="payment"][value="${v.payment}"]`, { force: true });
 }
+// On a phone the links and the language switch sit behind the ☰ button.
+async function menu(p, sel) {
+  if (await p.locator('.nav__burger').isVisible()) {
+    if (await p.getAttribute('.nav__burger', 'aria-expanded') !== 'true') await p.click('.nav__burger');
+    await p.locator('#site-menu ' + sel).first().click();
+  } else {
+    await p.locator('.nav ' + sel + ':visible').first().click();
+  }
+}
 const text = async (p, sel) => (await p.textContent(sel)).trim();
 
 // ---- home page ----------------------------------------------------------------------------
@@ -82,7 +91,7 @@ test('home page: menu matches the printed menu, no errors, no sideways scroll', 
 test('home page: Hebrew switch is right-to-left and remembered after reload', async () => {
   const p = await page();
   await p.goto(base + '/');
-  await p.click('.nav__lang');
+  await menu(p, '[data-lang-toggle]');
   assert.equal(await p.getAttribute('html', 'dir'), 'rtl');
   assert.equal(await text(p, '#menu-title'), 'התפריט');
   await p.reload();
@@ -90,7 +99,7 @@ test('home page: Hebrew switch is right-to-left and remembered after reload', as
   assert.equal(await p.evaluate(() => document.documentElement.scrollWidth), 390);
   const width = await p.evaluate(() => Math.round(document.documentElement.getBoundingClientRect().width));
   assert.equal(width, 390);
-  await p.click('.nav__lang');
+  await menu(p, '[data-lang-toggle]');
   assert.equal(await p.getAttribute('html', 'dir'), 'ltr');
   await p.context().close();
 });
@@ -446,14 +455,101 @@ test('info page: how it works, delivery, about, questions and contact, linked fr
   const p = await page();
   await p.goto(base + '/');
   assert.equal(await p.locator('#how, #faq, #about').count(), 0, 'home stays short');
-  await p.click('.nav__link[href="info.html"]');
+  await menu(p, '.nav__link[href="info.html"]');
   await p.waitForURL(/info\.html$/);
   for (const id of ['#how', '#delivery', '#about', '#faq', '#contact']) assert.equal(await p.locator(id).count(), 1, id);
   assert.match(await text(p, '#delivery'), /Sunday 4pm for Tuesday\. Wednesday 4pm for Friday\./);
   assert.equal(await p.evaluate(() => document.documentElement.scrollWidth), 390);
-  await p.click('.nav__lang');
+  await menu(p, '[data-lang-toggle]');
   assert.equal(await text(p, 'h1'), 'מידע');
   assert.deepEqual(p.errors, []);
   await p.context().close();
 });
 
+// ---- workshops ------------------------------------------------------------------------------------
+
+test('phone menu: ☰ opens the full-screen menu, Esc closes it', async () => {
+  const p = await page();
+  await p.goto(base + '/info.html');
+  assert.equal(await p.locator('.nav__link').first().isVisible(), false, 'links are tucked away');
+  await p.click('.nav__burger');
+  assert.equal(await p.getAttribute('.nav__burger', 'aria-expanded'), 'true');
+  await p.locator('.nav__link[href="workshops.html"]').waitFor({ state: 'visible' });
+  await p.keyboard.press('Escape');
+  assert.equal(await p.getAttribute('.nav__burger', 'aria-expanded'), 'false');
+  await menu(p, '.nav__link[href="workshops.html"]');
+  await p.waitForURL(/workshops\.html$/);
+  assert.deepEqual(p.errors, []);
+  await p.context().close();
+});
+
+test('workshops: one question at a time, answers as tags, WhatsApp message with everything', async () => {
+  const p = await page();
+  await p.goto(base + '/workshops.html');
+  assert.equal(await text(p, '#wk-count'), '1 of 6');
+  assert.equal(await p.isDisabled('#wk-next'), true, 'nothing chosen yet');
+  await p.click('.wk-card[data-value="mitzvah"]');
+  await p.waitForFunction(() => document.getElementById('wk-count').textContent === '2 of 6');
+  await p.click('.wk-card[data-value="deep"]');
+  await p.waitForFunction(() => document.getElementById('wk-count').textContent === '3 of 6');
+  await p.click('.wk-card[data-value="11-20"]');
+  await p.waitForFunction(() => document.getElementById('wk-count').textContent === '4 of 6');
+  await p.click('.wk-card[data-value="yours"]');
+  assert.equal(await p.isDisabled('#wk-next'), true, 'needs a city');
+  await p.fill('#wk-city', 'Kfar Saba');
+  await p.click('#wk-next');
+  await p.click('#wk-flexible');
+  await p.waitForSelector('#wk-name');
+  assert.equal(await p.isDisabled('#wk-next'), true, 'needs a name');
+  await p.fill('#wk-name', 'Dana');
+  await p.fill('#wk-note', 'Twins, turning 12');
+  await p.click('#wk-next');
+  await p.waitForSelector('#wk-send');
+
+  const chips = await p.locator('.wk-chip').allTextContents();
+  assert.deepEqual(chips, ['Bat or bar mitzvah', 'A hands-on deep dive', '11 to 20', 'At your place, Kfar Saba', "I'm flexible"]);
+
+  const href = await p.getAttribute('#wk-send', 'href');
+  const url = new URL(href);
+  assert.equal(url.host + url.pathname, 'wa.me/972549112175');
+  assert.equal(url.searchParams.get('text'), [
+    "Hi Bread Club! I'd love to plan a sourdough workshop.", '',
+    'Occasion: Bat or bar mitzvah', 'Level: A hands-on deep dive', 'People: 11 to 20',
+    'Where: At my place, Kfar Saba', "When: I'm flexible", 'Notes: Twins, turning 12', '', 'Thanks, Dana'
+  ].join('\n'));
+  assert.match(await text(p, '#wk-message'), /Twins, turning 12/);
+
+  // A tag takes you back to that question; the answer is kept.
+  await p.click('.wk-chip >> text=11 to 20');
+  assert.equal(await text(p, '#wk-count'), '3 of 6');
+  assert.equal(await p.getAttribute('.wk-card[data-value="11-20"]', 'aria-checked'), 'true');
+  await p.click('.wk-card[data-value="20+"]');
+  await p.waitForFunction(() => document.getElementById('wk-count').textContent === '4 of 6');
+
+  assert.equal(await p.evaluate(() => document.documentElement.scrollWidth), 390);
+  assert.deepEqual(p.errors, []);
+  await p.context().close();
+});
+
+test('workshops in Hebrew: right-to-left, message in Hebrew', async () => {
+  const p = await page();
+  await p.goto(base + '/workshops.html?lang=he');
+  assert.equal(await p.getAttribute('html', 'dir'), 'rtl');
+  for (const [step, value] of [['occasion', 'holiday'], ['level', 'first'], ['people', 'unsure'], ['where', 'ours']]) {
+    await p.click(`.wk-step[data-step="${step}"] .wk-card[data-value="${value}"]`);
+  }
+  await p.waitForSelector('#wk-date');
+  await p.fill('#wk-date', '2027-03-04');
+  await p.click('#wk-next');
+  await p.fill('#wk-name', 'נועה');
+  await p.click('#wk-next');
+  const msg = new URL(await p.getAttribute('#wk-send', 'href')).searchParams.get('text');
+  assert.match(msg, /^היי Bread Club!/);
+  assert.match(msg, /אירוע: אפייה לחג/);
+  assert.match(msg, /איפה: אצלכן ברעננה/);
+  assert.match(msg, /מתי: יום חמישי, 4 במרץ 2027/);
+  assert.match(msg, /תודה, נועה$/);
+  assert.equal(await p.evaluate(() => document.documentElement.scrollWidth), 390);
+  assert.deepEqual(p.errors, []);
+  await p.context().close();
+});
