@@ -618,3 +618,59 @@ textarea.wk-input { resize: vertical; min-height: 110px; }
 .wk-teaser__inner { text-align: center; padding-bottom: var(--space-2); }
 .wk-teaser .label { margin-bottom: var(--space-2); }
 .wk-teaser__text { margin: var(--space-2) auto var(--space-4); max-width: 30em; }
+
+/* ---- home opening on cream (replaces the full-screen photo) ------------------------- */
+
+.hx { min-height: calc(100vh - var(--nav-h)); min-height: calc(100svh - var(--nav-h)); display: flex; flex-direction: column; overflow: hidden; }
+.hx__inner { flex: 1; display: flex; flex-direction: column; justify-content: center; padding-block: var(--space-3) var(--space-4); }
+.hx__eyebrow { margin-bottom: var(--space-2); }
+.hx__title {
+  font-family: var(--font-display); font-weight: 500; font-variation-settings: "opsz" 40;
+  font-size: clamp(44px, 12.5vw, 92px); line-height: 1.02; letter-spacing: -0.02em; max-width: 10ch; margin-bottom: var(--space-3);
+}
+.hx__actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2) var(--space-4); }
+
+/* A: one painted loaf, floating */
+.hx--paint .hx__inner { align-items: center; text-align: center; }
+.hx--paint .hx__title { margin-inline: auto; margin-bottom: 0; }
+.hx--paint .hx__actions { justify-content: center; }
+.hx--paint .hx__art { width: min(74vw, 46vh, 420px); margin: var(--space-2) auto var(--space-3); }
+.hx--paint .hx__art img { width: 100%; filter: drop-shadow(0 22px 26px rgba(124, 99, 80, 0.22)); }
+@media (min-width: 900px) {
+  .hx--paint .hx__inner { display: grid; grid-template-columns: 1fr 1fr; grid-template-areas: "eyebrow art" "title art" "actions art"; align-content: center; text-align: start; column-gap: var(--space-5); }
+  .hx--paint .hx__eyebrow { grid-area: eyebrow; align-self: end; } .hx--paint .hx__title { grid-area: title; margin: 0 0 var(--space-4); }
+  .hx--paint .hx__actions { grid-area: actions; justify-content: flex-start; align-self: start; } .hx--paint .hx__art { grid-area: art; width: 100%; margin: 0; }
+}
+
+/* B: a framed photo, not edge to edge */
+.hx--photo .hx__inner { justify-content: flex-start; gap: var(--space-3); padding-top: var(--space-4); }
+.hx--photo .hx__photo { flex: 1; min-height: 260px; position: relative; }
+.hx--photo .hx__photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 40%; border-radius: 14px; }
+@media (min-width: 900px) {
+  .hx--photo .hx__inner { flex-direction: row; align-items: center; gap: var(--space-5); }
+  .hx--photo .hx__text { flex: 1; } .hx--photo .hx__photo { flex: none; width: 44%; align-self: stretch; }
+}
+
+/* C: the painted flavours drift past */
+.hx--parade .hx__inner { align-items: center; text-align: center; justify-content: flex-end; padding-bottom: var(--space-3); }
+.hx--parade .hx__title { margin-inline: auto; }
+.hx--parade .hx__actions { justify-content: center; }
+.hx__parade { flex: 1; display: flex; align-items: center; padding-bottom: var(--space-4); min-height: 200px; }
+.hx__belt { display: flex; width: max-content; }
+.hx__belt img { margin-inline-end: 6vw; }
+.hx__belt img { width: min(40vw, 26vh, 240px); height: auto; aspect-ratio: 1; object-fit: contain; filter: drop-shadow(0 16px 18px rgba(124, 99, 80, 0.2)); }
+.hx__belt img:nth-child(even) { transform: translateY(18px) rotate(6deg); }
+.hx__belt img:nth-child(odd) { transform: rotate(-5deg); }
+
+@media (prefers-reduced-motion: no-preference) {
+  .hx__eyebrow, .hx__title, .hx__actions { animation: fade-up 800ms var(--ease) both; }
+  .hx__title { animation-delay: 120ms; } .hx__actions { animation-delay: 260ms; }
+  .hx--paint .hx__art img { animation: hx-in 1100ms var(--ease) both, wk-float 7s ease-in-out 1100ms infinite; }
+  .hx--photo .hx__photo img { animation: hx-photo 1400ms var(--ease) both; }
+  .hx__belt { animation: hx-belt 60s linear infinite; }
+  [dir="rtl"] .hx__belt { animation-name: hx-belt-rtl; }
+}
+@keyframes hx-in { from { opacity: 0; transform: translateY(30px) rotate(-14deg) scale(0.9); } to { opacity: 1; transform: none; } }
+@keyframes hx-photo { from { opacity: 0; transform: scale(1.06); } to { opacity: 1; transform: none; } }
+@keyframes hx-belt { to { transform: translateX(-50%); } }
+@keyframes hx-belt-rtl { to { transform: translateX(50%); } }
